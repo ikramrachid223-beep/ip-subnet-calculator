@@ -1,6 +1,5 @@
 # IP & Subnet Calculator
-
-A simple web application that calculates IPv4 network information using Python and Flask.
+Simple web app built with Python & Flask to calculate IPv4 network info: network address, broadcast, subnet mask, CIDR, usable IP range, and private/public detection.
 
 ## Features
 
