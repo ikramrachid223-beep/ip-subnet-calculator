@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IP & Subnet Calculator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>IP & Subnet Calculator</h1>
+
+        <p class="description">
+            Calculate your network information easily.
+        </p>
+
+        <form method="POST">
+            <input
+                type="text"
+                name="ip_address"
+                placeholder="192.168.1.10/24"
+                required
+            >
+
+            <button type="submit">Calculate</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if result %}
+            <div class="results">
+                <h2>Calculation Results</h2>
+
+                <p>IP Address: {{ result.ip }}</p>
+                <p>IP Type: {{ result.ip_type }}</p>
+                <p>Network Address: {{ result.network }}</p>
+                <p>Broadcast Address: {{ result.broadcast }}</p>
+                <p>Subnet Mask: {{ result.netmask }}</p>
+                <p>Prefix: /{{ result.prefix }}</p>
+                <p>Total Addresses: {{ result.total_addresses }}</p>
+                <p>First Usable IP: {{ result.first_usable }}</p>
+                <p>Last Usable IP: {{ result.last_usable }}</p>
+                <p>Usable Hosts: {{ result.usable_hosts }}</p>
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
